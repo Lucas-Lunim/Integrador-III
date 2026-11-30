@@ -1,22 +1,47 @@
-<a href="#conteudo" class="skip" (click)="irAoConteudo($event)">Ir para o conteúdo</a>
-<aside class="sidebar">
-  <a class="brand" routerLink="/operacional"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>Monitor<br> Industrial</span></a>
-  <nav aria-label="Navegação principal">
-    <p>Monitoramento</p>
-    <a routerLink="/operacional" routerLinkActive="active" ariaCurrentWhenActive="page"><span aria-hidden="true">▦</span> Visão geral</a>
-    <a routerLink="/alertas" routerLinkActive="active" ariaCurrentWhenActive="page"><span aria-hidden="true">△</span> Alertas do recorte</a>
-    <p>Análise</p>
-    <a routerLink="/tatico" routerLinkActive="active" ariaCurrentWhenActive="page"><span aria-hidden="true">▥</span> Tático</a>
-    <a routerLink="/estrategico" routerLinkActive="active" ariaCurrentWhenActive="page"><span aria-hidden="true">↗</span> Estratégico</a>
-  </nav>
-  <div class="sidebar-footer"><span class="footer-mark">PI</span><span>Projeto Integrador III</span></div>
-</aside>
+@if (!telaCheia()) {
+  <a href="#conteudo" class="skip" (click)="irAoConteudo($event)">Ir para o conteúdo</a>
+  <aside class="sidebar">
+    <a class="brand" [routerLink]="sessao.inicio()"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>Monitor<br> Industrial</span></a>
+    <!-- Só as áreas que o perfil pode ver (protótipo de acesso, docs/usuarios.md) -->
+    <nav aria-label="Navegação principal">
+      @if (sessao.pode('operacional')) {
+        <p>Monitoramento</p>
+        <a routerLink="/operacional" routerLinkActive="active" ariaCurrentWhenActive="page"><span aria-hidden="true">▦</span> Visão geral</a>
+        <a routerLink="/alertas" routerLinkActive="active" ariaCurrentWhenActive="page"><span aria-hidden="true">△</span> Alertas do recorte</a>
+      }
+      @if (sessao.pode('tatico') || sessao.pode('estrategico')) {
+        <p>Análise</p>
+      }
+      @if (sessao.pode('tatico')) {
+        <a routerLink="/tatico" routerLinkActive="active" ariaCurrentWhenActive="page"><span aria-hidden="true">▥</span> Tático</a>
+      }
+      @if (sessao.pode('estrategico')) {
+        <a routerLink="/estrategico" routerLinkActive="active" ariaCurrentWhenActive="page"><span aria-hidden="true">↗</span> Estratégico</a>
+      }
+    </nav>
+    <div class="sidebar-footer"><span class="footer-mark">PI</span><span>Projeto Integrador III</span></div>
+  </aside>
+}
 <div class="workspace">
-  <header class="topbar">
-    <span id="breadcrumb">Monitor Industrial / {{ titulo() }}</span>
-    <span class="source-status" [class]="situacao().classe" [title]="situacao().detalhe">
-      <i aria-hidden="true"></i>{{ situacao().texto }}
-    </span>
-  </header>
+  @if (!telaCheia()) {
+    <header class="topbar">
+      <span id="breadcrumb">Monitor Industrial / {{ titulo() }}</span>
+      <div class="topbar-acoes">
+        <span class="source-status" [class]="situacao().classe" [title]="situacao().detalhe">
+          <i aria-hidden="true"></i>{{ situacao().texto }}
+        </span>
+        @if (sessao.usuario(); as u) {
+          <span class="usuario-logado">Perfil <strong>{{ nomePerfil[u.perfil] }}</strong></span>
+          <button type="button" class="sair" (click)="sair()">Sair</button>
+        }
+      </div>
+    </header>
+    @if (sessao.aviso(); as aviso) {
+      <p class="aviso-acesso" role="status">
+        <span>{{ aviso.texto }}</span>
+        <button type="button" (click)="sessao.aviso.set(null)" aria-label="Fechar aviso">×</button>
+      </p>
+    }
+  }
   <div id="conteudo" tabindex="-1"><router-outlet /></div>
 </div>

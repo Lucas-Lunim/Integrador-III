@@ -18,6 +18,8 @@ O sistema coleta as leituras das máquinas da API industrial, grava os dados no 
 
 Siga o [guia de inicialização](Documentação/COMO-INICIAR.md) para configurar o MySQL, atualizar o endereço da API industrial e abrir o painel em [localhost:5080](http://localhost:5080).
 
+O painel pede login: os usuários, a senha e o que cada perfil vê estão em [docs/usuarios.md](docs/usuarios.md).
+
 ## Entrega parcial
 
 - [Relatório da entrega parcial](Documentação/Projeto_Integrador_III_Entrega_Parcial.docx)
@@ -28,3 +30,4 @@ Siga o [guia de inicialização](Documentação/COMO-INICIAR.md) para configurar
 - [Arquitetura](docs/arquitetura.md)
 - [Modelo de dados](docs/modelo-de-dados.md)
 - [Tratamento das leituras](docs/tratativas-de-dados.md)
+- [Usuários e perfis de acesso](docs/usuarios.md)

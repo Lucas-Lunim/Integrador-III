@@ -36,6 +36,8 @@ dotnet run --project .\backend\Pi3.Backend
 
 Deixe o terminal aberto e acesse [localhost:5080](http://localhost:5080). Para encerrar, pressione `Ctrl+C` no terminal.
 
+O painel pede login. Entre com um dos usuários listados em [docs/usuarios.md](../docs/usuarios.md).
+
 Em outro terminal, confira a inicialização do backend e o endereço da API usado na coleta:
 
 ```powershell

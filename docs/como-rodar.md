@@ -105,6 +105,17 @@ Pi3__ApiUrl=http://localhost:8090 dotnet run --project Pi3.Backend
 > mysql -u root -p pi3 < database/03_apagar_leituras.sql
 > ```
 
+## Histórico fictício para a apresentação
+
+Para o tático e o estratégico terem meses e anos de dados, insira o histórico fictício (desde 2022, sem mexer nas leituras reais):
+
+```bash
+python3 database/04_dados_ficticios.py            # insere ou completa até a hora atual
+python3 database/04_dados_ficticios.py remover    # tira e devolve só o real
+```
+
+Detalhes e a história que os dados contam estão em [dados-ficticios.md](dados-ficticios.md).
+
 ## Problemas comuns
 
 | Sintoma | Causa provável |
@@ -114,4 +125,4 @@ Pi3__ApiUrl=http://localhost:8090 dotnet run --project Pi3.Backend
 | `Connection string 'Banco' não configurada` ao iniciar | Falta o `backend/Pi3.Backend/appsettings.Local.json`. |
 | A página em `localhost:5080` diz que o frontend não foi compilado | Rode `npm run build` em `frontend/`. |
 | `Address already in use` | Outro backend já está rodando na porta 5080. |
-| Tático ou estratégico com cobertura baixa | Normal no começo: os resumos só cobrem o tempo em que o sistema esteve coletando. |
+| Tático ou estratégico com cobertura baixa | Normal no começo: os resumos só cobrem o tempo em que o sistema esteve coletando. Para a apresentação, veja o [histórico fictício](dados-ficticios.md). |

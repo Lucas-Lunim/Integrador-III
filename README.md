@@ -31,3 +31,4 @@ O painel pede login: os usuários, a senha e o que cada perfil vê estão em [do
 - [Modelo de dados](docs/modelo-de-dados.md)
 - [Tratamento das leituras](docs/tratativas-de-dados.md)
 - [Usuários e perfis de acesso](docs/usuarios.md)
+- [Dados fictícios para a apresentação](docs/dados-ficticios.md)

@@ -43,3 +43,13 @@ Em outro terminal, confira a inicialização do backend e o endereço da API usa
 ```powershell
 Invoke-RestMethod 'http://localhost:5080/api/saude'
 ```
+
+## 4. Histórico fictício para a apresentação (opcional)
+
+Para os painéis tático e estratégico mostrarem meses e anos de dados, insira o histórico fictício. Rode de novo pouco antes de apresentar, para completar até a hora atual:
+
+```powershell
+python .\database\04_dados_ficticios.py
+```
+
+O comando precisa do cliente `mysql` no PATH. Detalhes, a remoção e a história dos dados estão em [docs/dados-ficticios.md](../docs/dados-ficticios.md).
